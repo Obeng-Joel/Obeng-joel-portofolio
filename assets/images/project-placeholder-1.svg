@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" width="600" height="400" role="img" aria-label="Project One preview placeholder">
+  <rect width="600" height="400" fill="#eff6ff"/>
+  <rect x="40" y="40" width="520" height="320" rx="12" fill="#ffffff" stroke="#bfdbfe" stroke-width="2"/>
+  <circle cx="80" cy="76" r="6" fill="#fca5a5"/>
+  <circle cx="102" cy="76" r="6" fill="#fde68a"/>
+  <circle cx="124" cy="76" r="6" fill="#86efac"/>
+  <rect x="80" y="120" width="440" height="18" rx="4" fill="#bfdbfe"/>
+  <rect x="80" y="150" width="320" height="14" rx="4" fill="#dbeafe"/>
+  <rect x="80" y="176" width="360" height="14" rx="4" fill="#dbeafe"/>
+  <rect x="80" y="220" width="160" height="90" rx="8" fill="#93c5fd"/>
+  <rect x="260" y="220" width="160" height="90" rx="8" fill="#60a5fa"/>
+  <text x="300" y="370" font-family="-apple-system,Segoe UI,Roboto,Arial,sans-serif" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700">Project One</text>
+</svg>
