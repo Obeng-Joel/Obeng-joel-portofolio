@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case study: MTCE Examination Accommodation Booking · Obeng Joel</title>
+    <meta
+      name="description"
+      content="How I built an exam accommodation booking system with PHP, MySQL and Paystack Mobile Money, where the server sets the price and verifies every payment."
+    />
+    <link rel="canonical" href="https://obeng-joel.github.io/Obeng-joel-portofolio/projects/accommodation-booking.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://obeng-joel.github.io/Obeng-joel-portofolio/projects/accommodation-booking.html" />
+    <meta property="og:title" content="Case study: MTCE Examination Accommodation Booking" />
+    <meta property="og:description" content="A booking system where the browser is never trusted with the amount." />
+    <meta property="og:image" content="https://obeng-joel.github.io/Obeng-joel-portofolio/assets/images/social-preview.jpg" />
+    <meta property="og:site_name" content="Obeng Joel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1628" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="../fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js-enabled");
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="logo" href="../index.html">Obeng&nbsp;Joel</a>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link is-active" href="../index.html#work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="../index.html#about">About</a></li>
+            <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+            <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+            <li><a class="nav__link" href="../index.html#certificates">Certificates</a></li>
+            <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+            <svg class="icon icon--moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
+            <svg class="icon icon--sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" /></svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open navigation menu">
+            <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="case">
+      <article class="container">
+        <a class="case__back" href="../index.html#work">← All work</a>
+        <p class="section__eyebrow mono">Case study 01</p>
+        <h1 class="case__title">MTCE Examination Accommodation Booking</h1>
+        <p class="case__lede">
+          A booking form with Mobile Money payment, where the server sets the price and checks
+          every payment with Paystack before a room is confirmed.
+        </p>
+
+        <dl class="case__facts">
+          <div><dt>Built by</dt><dd>Obeng Joel</dd></div>
+          <div><dt>For</dt><dd>Students booking rooms at exam time</dd></div>
+          <div><dt>Stack</dt><dd class="mono">PHP · MySQL · JavaScript</dd></div>
+          <div><dt>Services</dt><dd class="mono">Paystack · PHPMailer</dd></div>
+        </dl>
+
+        <div class="case__body">
+          <h2>The problem</h2>
+          <p>
+            During the examination period, students who need a room have a short window to
+            reserve a place and pay. The accommodation office has to know exactly who has paid,
+            and how much, before it can confirm anyone, and a shared room can only take so many
+            people on the same nights.
+          </p>
+
+          <h2>Who it was for</h2>
+          <p>
+            Students who need a shared room near Mampong Technical College of Education during the
+            examination period, including students from other institutions, and the office that
+            manages the room.
+          </p>
+
+          <h2>What I built</h2>
+          <ul>
+            <li>A three-step flow: details, review, then payment by Mobile Money on Paystack's own hosted page, so payment details are never typed into my site.</li>
+            <li>Server-side checks on every field, plus a hidden honeypot field that catches spam bots.</li>
+            <li>A capacity check that rejects new bookings once the shared room is full on overlapping dates.</li>
+            <li>A random booking reference for each student, a confirmation page protected by a secret link, a printable receipt and a confirmation email.</li>
+          </ul>
+
+          <h2>The hard decision: never trust the browser with the price</h2>
+          <div class="decision">
+            <p>
+              The easy way would have been to calculate the total in JavaScript and send it to
+              Paystack. But anything in the browser can be changed: a student could edit the
+              request and pay GHS 1 for four nights.
+            </p>
+            <p>
+              So the browser only shows a preview. <code>submit_booking.php</code> checks the dates
+              and number of people again and works out the amount itself (rate × nights × people)
+              before it starts the payment. When Paystack sends the student back,
+              <code>verify.php</code> asks Paystack's API directly whether the payment succeeded
+              and compares the amount paid with the amount expected. Only then is the booking marked
+              paid. Otherwise it's marked failed and the room isn't confirmed.
+            </p>
+          </div>
+        </div>
+
+        <div class="case__shots">
+          <figure>
+            <img class="frame" src="../assets/images/work/booking-form-640.webp"
+              srcset="../assets/images/work/booking-form-640.webp 640w, ../assets/images/work/booking-form-1200.webp 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="750" loading="lazy" decoding="async"
+              alt="Step one of the booking: the details form, filled in with invented test data." />
+            <figcaption>Step 1: the student's details (invented test data).</figcaption>
+          </figure>
+          <figure>
+            <img class="frame" src="../assets/images/work/booking-review-640.webp"
+              srcset="../assets/images/work/booking-review-640.webp 640w, ../assets/images/work/booking-review-1200.webp 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="750" loading="lazy" decoding="async"
+              alt="Step two: the review screen showing two nights for two people at GHS 30 per night, GHS 120 in total." />
+            <figcaption>Step 2: review. This total is only a preview; the server works out the real charge.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case__links">
+          <a class="btn btn--primary" href="https://github.com/Obeng-Joel/mtce-accomodation" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="btn btn--outline" href="scan-centre.html">Next: scan centre system</a>
+        </div>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>&copy; <span id="year">2026</span> Obeng Joel</p>
+        <p class="mono site-footer__built">Hand-built with HTML, CSS and JavaScript</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

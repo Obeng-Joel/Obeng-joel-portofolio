@@ -4,104 +4,109 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>OBENG JOEL - Software Engineering Portfolio</title>
+    <title>Obeng Joel · Web developer and graphic designer in Ghana</title>
     <meta
       name="description"
-      content="OBENG JOEL is a software developer specializing in building fast, accessible, and reliable web applications. Explore my projects, skills, and how to get in touch."
+      content="I'm Obeng Joel, a web developer and graphic designer in Ghana. I build booking, registration and record-keeping systems with PHP, MySQL and JavaScript."
     />
-    <meta name="author" content="OBENG JOEL" />
-    <meta name="robots" content="index, follow" />
-    <link rel="canonical" href="https://www.yourdomain.com/" />
+    <meta name="author" content="Obeng Joel" />
+    <link rel="canonical" href="https://obeng-joel.github.io/Obeng-joel-portofolio/" />
 
-    <!-- Open Graph / Facebook / LinkedIn -->
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://www.yourdomain.com/" />
-    <meta
-      property="og:title"
-      content="OBENG JOEL — Software Developer Portfolio"
-    />
+    <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:url" content="https://obeng-joel.github.io/Obeng-joel-portofolio/" />
+    <meta property="og:title" content="Obeng Joel · I turn paper processes into working software" />
     <meta
       property="og:description"
-      content="OBENG JOEL is a software developer specializing in building fast, accessible, and reliable web applications. Explore my projects, skills, and how to get in touch."
+      content="Web developer and graphic designer in Ghana. Booking, registration and record-keeping systems in PHP, MySQL and JavaScript."
     />
-    <meta
-      property="og:image"
-      content="https://www.yourdomain.com/assets/images/social-preview.jpg"
-    />
-    <meta property="og:locale" content="en_US" />
-    <meta property="og:site_name" content="OBENG JOEL PORTFOLIO" />
-
-    <!-- Twitter Card -->
+    <meta property="og:image" content="https://obeng-joel.github.io/Obeng-joel-portofolio/assets/images/social-preview.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Obeng Joel: I turn paper processes into working software." />
+    <meta property="og:site_name" content="Obeng Joel" />
+    <meta property="og:locale" content="en_GB" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta
-      name="twitter:title"
-      content="OBENG JOEL — Software Developer Portfolio"
-    />
-    <meta
-      name="twitter:description"
-      content="Software developer specializing in building fast, accessible, and reliable web applications."
-    />
-    <meta
-      name="twitter:image"
-      content="https://www.yourdomain.com/assets/images/social-preview.jpg"
-    />
 
-    <!-- Theme color for browser UI -->
-    <meta name="theme-color" content="#2563eb" />
+    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1628" media="(prefers-color-scheme: dark)" />
 
-    <!-- Favicon -->
     <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-    <link rel="alternate icon" href="assets/images/favicon.png" />
-    <link rel="apple-touch-icon" href="assets/images/favicon.png" />
+    <link rel="icon" type="image/png" href="assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="assets/images/apple-touch-icon.png" />
 
-    <!-- Stylesheet (single file: one HTTP request) -->
+    <!-- Fonts used above the fold: start downloading them straight away -->
+    <link rel="preload" href="fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+
+    <!-- Theme: apply the saved choice (or the system setting) before the page paints, so it never flashes -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js-enabled");
+      })();
+    </script>
+
     <link rel="stylesheet" href="css/style.css" />
 
-    <!-- Structured data: helps search engines understand this is a person/professional profile -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Obeng Joel",
-        "url": "https://www.yourdomain.com/",
-        "jobTitle": "Software Developer",
+        "url": "https://obeng-joel.github.io/Obeng-joel-portofolio/",
+        "image": "https://obeng-joel.github.io/Obeng-joel-portofolio/assets/images/social-preview.jpg",
+        "email": "mailto:obengjoel09@gmail.com",
+        "jobTitle": ["Software Developer", "Web Developer", "Graphic Designer"],
+        "address": { "@type": "PostalAddress", "addressCountry": "GH" },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Mampong Technical College of Education"
+        },
+        "knowsAbout": ["HTML", "CSS", "JavaScript", "PHP", "MySQL", "WordPress", "Power BI", "Graphic design"],
         "sameAs": [
-          "https://github.com/yourusername",
-          "https://www.linkedin.com/in/yourusername",
-          "https://twitter.com/yourusername"
+          "https://github.com/Obeng-Joel",
+          "https://www.linkedin.com/in/obeng-joel-3a3b002bb",
+          "https://www.pinterest.com/obeng-joel/"
         ]
       }
     </script>
   </head>
   <body>
-    <!-- Skip link: first focusable element, lets keyboard/screen-reader users bypass nav -->
     <a class="skip-link" href="#main">Skip to main content</a>
 
     <!-- ============================================================
-       HEADER / NAVIGATION
-  ============================================================= -->
+         HEADER
+    ============================================================= -->
     <header class="site-header" id="top">
       <div class="container site-header__inner">
-        <a class="logo" href="#top" aria-label="Obeng Joel, go to top of page"
-          >Obeng<span class="logo__accent">Joel</span></a
-        >
+        <a class="logo" href="#top" aria-label="Obeng Joel, back to top">Obeng&nbsp;Joel</a>
 
         <nav class="nav" aria-label="Primary">
           <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link" href="#work">Work</a></li>
             <li><a class="nav__link" href="#about">About</a></li>
+            <li><a class="nav__link" href="#experience">Experience</a></li>
             <li><a class="nav__link" href="#skills">Skills</a></li>
-            <li><a class="nav__link" href="#projects">Projects</a></li>
+            <li><a class="nav__link" href="#certificates">Certificates</a></li>
             <li><a class="nav__link" href="#contact">Contact</a></li>
           </ul>
         </nav>
 
         <div class="site-header__actions">
-          <a
-            class="btn btn--outline btn--sm"
-            href="assets/cv/obeng-joel-cv.pdf"
-            download
-            >Download CV</a
-          >
+          <!-- CV: add back when assets/cv/obeng-joel-cv.pdf exists (see TODO_JOEL.md)
+          <a class="btn btn--outline btn--sm" href="assets/cv/obeng-joel-cv.pdf" download>Download CV</a>
+          -->
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+            <svg class="icon icon--moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
+            <svg class="icon icon--sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" /></svg>
+          </button>
           <button
             class="nav-toggle"
             id="nav-toggle"
@@ -120,438 +125,527 @@
 
     <main id="main">
       <!-- ============================================================
-         HERO
-    ============================================================= -->
-      <section class="hero" id="home" aria-label="Introduction">
-        <div class="container hero__inner">
-          <div class="hero__content reveal">
-            <p class="eyebrow">Hi, my name is</p>
-            <h1 class="hero__title">Obeng Joel.</h1>
-            <p class="hero__subtitle">
-              I build software that people enjoy using.
-            </p>
-            <p class="hero__text">
-              I'm a software developer focused on building accessible,
-              performant, and maintainable web applications. Currently open to
-              new opportunities and interesting projects.
-            </p>
-            <div class="hero__actions">
-              <a class="btn btn--primary" href="#projects">View My Work</a>
-              <a class="btn btn--outline" href="#contact">Get In Touch</a>
+           HERO: a paper register entry becomes a digital record
+      ============================================================= -->
+      <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="container">
+          <p class="hero__meta mono">
+            <span>Ghana</span>
+            <span>Open to junior developer, IT support &amp; design roles</span>
+          </p>
+
+          <div class="hero__grid">
+            <div class="hero__content">
+              <h1 class="hero__title" id="hero-title">I turn paper processes into working software.</h1>
+              <p class="hero__text">
+                I'm Obeng Joel, a web developer and graphic designer in Ghana. I build booking,
+                registration and record-keeping systems with PHP, MySQL and JavaScript.
+              </p>
+              <div class="hero__actions">
+                <a class="btn btn--primary" href="#work">See my work</a>
+                <a class="btn btn--outline" href="mailto:obengjoel09@gmail.com">Email me</a>
+              </div>
             </div>
-            <ul class="social-links" aria-label="Social media links">
-              <li>
-                <a
-                  href="https://github.com/obengjoel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Obeng Joel on GitHub (opens in new tab)"
-                >
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.56 0-.27-.01-1.17-.02-2.12-3.2.7-3.87-1.36-3.87-1.36-.53-1.34-1.29-1.7-1.29-1.7-1.05-.72.08-.7.08-.7 1.17.08 1.78 1.2 1.78 1.2 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.79 0c2.21-1.49 3.18-1.18 3.18-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.25 5.68.42.36.78 1.08.78 2.17 0 1.57-.01 2.83-.01 3.22 0 .31.21.67.8.56A10.51 10.51 0 0 0 23.5 12c0-6.27-5.23-11.5-11.5-11.5Z"
-                    />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://www.linkedin.com/in/obengjoel"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label="Obeng Joel on LinkedIn (opens in new tab)"
-                >
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.34V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.8 0 0 .78 0 1.75v20.5C0 23.22.8 24 1.77 24h20.45C23.2 24 24 23.22 24 22.25V1.75C24 .78 23.2 0 22.22 0Z"
-                    />
-                  </svg>
-                </a>
-              </li>
-              <li>
-                <a href="mailto:you@example.com" aria-label="Email Your Name">
-                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24">
-                    <path
-                      d="M2 4h20a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1Zm18.4 2H3.6l8.4 6.6L20.4 6ZM3 8.24V18h18V8.24l-8.4 6.6a1 1 0 0 1-1.2 0L3 8.24Z"
-                    />
-                  </svg>
-                </a>
-              </li>
+
+            <figure class="ledger" aria-labelledby="ledger-caption">
+              <!-- State 1: a handwritten register line (decorative) -->
+              <div class="ledger__paper" aria-hidden="true">
+                <div class="ledger__row ledger__row--head mono">
+                  <span>No.</span><span>Name</span><span>Room</span><span>Nights</span><span>Paid</span>
+                </div>
+                <div class="ledger__row ledger__row--ink">
+                  <span>017</span><span>Ama Sample</span><span>Shared</span><span>2</span><span>✓</span>
+                </div>
+                <div class="ledger__row"></div>
+                <div class="ledger__row"></div>
+              </div>
+
+              <!-- State 2: the same entry as a digital record (this is what screen readers get) -->
+              <div class="ledger__record">
+                <dl class="record">
+                  <div class="record__field record__field--wide">
+                    <dt>Reference</dt><dd class="mono">MTCE-4F2A91C0</dd>
+                  </div>
+                  <div class="record__field record__field--wide">
+                    <dt>Name</dt><dd>Ama Sample</dd>
+                  </div>
+                  <div class="record__field"><dt>Room</dt><dd>Shared</dd></div>
+                  <div class="record__field"><dt>Nights</dt><dd class="mono">2</dd></div>
+                  <div class="record__field"><dt>Amount</dt><dd class="mono">GHS 60.00</dd></div>
+                  <div class="record__field"><dt>Status</dt><dd class="mono">Verified</dd></div>
+                </dl>
+                <span class="stamp record__stamp" aria-hidden="true">Paid</span>
+              </div>
+
+              <figcaption class="ledger__caption mono" id="ledger-caption">
+                Sample booking record, with invented data
+              </figcaption>
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SELECTED WORK
+      ============================================================= -->
+      <section class="section" id="work" aria-labelledby="work-heading">
+        <div class="container">
+          <header class="section__head">
+            <p class="section__eyebrow mono">Selected work</p>
+            <h2 class="section__title" id="work-heading">Software that replaced a queue, a register or a form</h2>
+          </header>
+
+          <!-- Featured 1: the flow -->
+          <article class="feature feature--flow" aria-labelledby="p1-title">
+            <figure class="feature__media frame reveal">
+              <img
+                src="assets/images/work/booking-review-640.webp"
+                srcset="assets/images/work/booking-review-640.webp 640w, assets/images/work/booking-review-1200.webp 1200w"
+                sizes="(min-width: 1024px) 600px, 100vw"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="The booking review screen: a sample student's details, two nights for two people, and a total of GHS 120 worked out from the nightly rate."
+              />
+            </figure>
+            <div class="feature__body">
+              <p class="feature__meta mono">01 · PHP · MySQL · JavaScript · Paystack · PHPMailer</p>
+              <h3 class="feature__title" id="p1-title">MTCE Examination Accommodation Booking</h3>
+              <p>
+                Students who need a room during exams fill in a short form and pay by Mobile Money.
+                The server calculates the price and checks the payment with Paystack before it confirms
+                a booking, so the browser is never trusted with the amount.
+              </p>
+              <ol class="flow mono" aria-label="How a booking is confirmed">
+                <li>Student fills in the form</li>
+                <li>Server works out the price</li>
+                <li>Paystack confirms the payment <span class="stamp flow__stamp">Checked on the server</span></li>
+                <li>Receipt and confirmation email</li>
+              </ol>
+              <div class="feature__links">
+                <a class="btn btn--primary" href="projects/accommodation-booking.html">Case study</a>
+                <a class="btn btn--outline" href="https://github.com/Obeng-Joel/mtce-accomodation" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Featured 2: paper and screen -->
+          <article class="feature feature--pair" aria-labelledby="p2-title">
+            <div class="feature__media pair reveal">
+              <figure class="pair__screen frame">
+                <img
+                  src="assets/images/work/scan-questions-640.webp"
+                  srcset="assets/images/work/scan-questions-640.webp 640w, assets/images/work/scan-questions-1200.webp 1200w"
+                  sizes="(min-width: 1024px) 520px, 90vw"
+                  width="1200"
+                  height="814"
+                  loading="lazy"
+                  decoding="async"
+                  alt="The online discovery form, open at the Patient records section, with a sidebar listing all twelve sections."
+                />
+              </figure>
+              <figure class="pair__paper">
+                <img
+                  src="assets/images/work/scan-print-450.webp"
+                  srcset="assets/images/work/scan-print-450.webp 450w, assets/images/work/scan-print-900.webp 900w"
+                  sizes="(min-width: 1024px) 260px, 45vw"
+                  width="900"
+                  height="1200"
+                  loading="lazy"
+                  decoding="async"
+                  alt="The same form printed blank: questions with ruled lines to write answers by hand."
+                />
+              </figure>
+              <span class="stamp pair__stamp">In development</span>
+            </div>
+            <div class="feature__body">
+              <p class="feature__meta mono">02 · Client project · PHP 8 · MariaDB · Bootstrap 5</p>
+              <h3 class="feature__title" id="p2-title">Nyagyam Medical Laboratory: scan centre management system</h3>
+              <p>
+                A system for a sonography centre, replacing paper registers and manual billing: patient
+                registration, payments, receipts, examination workflow and digital reports. It's
+                designed to run on the centre's local network without internet.
+              </p>
+              <p>
+                Before building it, I made a discovery form to gather the client's requirements:
+                64 questions, live progress, file attachments, and a print layout that also works as a
+                blank paper form.
+              </p>
+              <div class="feature__links">
+                <a class="btn btn--primary" href="projects/scan-centre.html">Case study</a>
+                <a class="btn btn--outline" href="https://github.com/Obeng-Joel/scan-forms" target="_blank" rel="noopener noreferrer">Discovery form code<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Featured 3: the draw (full-width dark band) -->
+        <article class="band" aria-labelledby="p3-title">
+          <div class="container feature feature--band">
+            <div class="feature__body">
+              <p class="feature__meta mono">03 · HTML · CSS · JavaScript</p>
+              <h3 class="feature__title" id="p3-title">Inter-College Debate Ballot</h3>
+              <p>
+                A digital draw for a four-college debate. It assigns random ballot numbers, pairs
+                opponents, and gives a printable results sheet. It has an animated reveal and a dark
+                mode.
+              </p>
+              <div class="draw mono" aria-label="Pairing rule: ballot 1 debates ballot 3, ballot 2 debates ballot 4">
+                <div class="draw__pair"><span class="draw__ball">1</span><span class="draw__vs">vs</span><span class="draw__ball">3</span><span class="draw__label">Motion A</span></div>
+                <div class="draw__pair"><span class="draw__ball">2</span><span class="draw__vs">vs</span><span class="draw__ball">4</span><span class="draw__label">Motion B</span></div>
+              </div>
+              <div class="feature__links">
+                <a class="btn btn--light" href="https://obeng-joel.github.io/Mamtech-src-ballot/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>
+                <a class="btn btn--outline-light" href="projects/debate-ballot.html">Case study</a>
+                <a class="btn btn--outline-light" href="https://github.com/Obeng-Joel/Mamtech-src-ballot" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (opens in a new tab)</span></a>
+              </div>
+            </div>
+            <figure class="feature__media frame frame--dark reveal">
+              <img
+                src="assets/images/work/ballot-results-640.webp"
+                srcset="assets/images/work/ballot-results-640.webp 640w, assets/images/work/ballot-results-1200.webp 1200w"
+                sizes="(min-width: 1024px) 600px, 100vw"
+                width="1200"
+                height="750"
+                loading="lazy"
+                decoding="async"
+                alt="The final pairing sheet: four colleges with their ballot number, side, opponent, group and motion."
+              />
+            </figure>
+          </div>
+        </article>
+
+        <!-- More work: a ruled index -->
+        <div class="container">
+          <h3 class="subhead" id="more-work">More work</h3>
+          <ul class="index-list" aria-labelledby="more-work">
+            <li class="index-list__row">
+              <div class="index-list__main">
+                <h4 class="index-list__title">The E-Millennial Store</h4>
+                <p>A gadget store front end with a cart and Paystack checkout in test mode.</p>
+              </div>
+              <p class="index-list__stack mono">HTML · CSS · JavaScript</p>
+              <p class="index-list__links">
+                <a href="https://obeng-joel.github.io/first-project/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> of The E-Millennial Store (opens in a new tab)</span></a>
+                <a href="https://github.com/Obeng-Joel/first-project" target="_blank" rel="noopener noreferrer">Source<span class="visually-hidden"> code of The E-Millennial Store (opens in a new tab)</span></a>
+              </p>
+            </li>
+            <li class="index-list__row">
+              <div class="index-list__main">
+                <h4 class="index-list__title">Student Registration Portal</h4>
+                <p>Registration with photo upload, searchable records, an admission-status filter and full student profiles.</p>
+              </div>
+              <p class="index-list__stack mono">PHP · MySQL · JavaScript</p>
+              <p class="index-list__links"><span class="mono index-list__note">Source private for now</span></p>
+            </li>
+            <li class="index-list__row">
+              <div class="index-list__main">
+                <h4 class="index-list__title">GNAAS Mamtech Chapter website</h4>
+                <p>The chapter's WordPress website.</p>
+              </div>
+              <p class="index-list__stack mono">WordPress</p>
+              <p class="index-list__links">
+                <a href="https://mamtech.gnaas.org/" target="_blank" rel="noopener noreferrer">Visit site<span class="visually-hidden">: GNAAS Mamtech Chapter (opens in a new tab)</span></a>
+              </p>
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           ABOUT
+      ============================================================= -->
+      <section class="section section--alt" id="about" aria-labelledby="about-heading">
+        <div class="container about">
+          <div class="about__text">
+            <p class="section__eyebrow mono">About</p>
+            <h2 class="section__title" id="about-heading">I start with how people do the job today</h2>
+            <p>
+              I trained as a teacher of ICT and Science, and that shapes how I build. I start with how
+              people do the job today, then make something they can use without a manual.
+            </p>
+            <p>
+              Most of my projects began with a real queue, register or form: students booking exam
+              accommodation, a debate draw, a scan centre running on paper records. I also design
+              graphics and run digital skills training through Jotech IT Hub, the brand I founded.
+            </p>
+            <p>
+              I'm working towards becoming a software engineer who can take a system from first
+              conversation to finished product. I'm looking for a team where I can contribute and keep
+              learning.
+            </p>
+          </div>
+
+          <!-- Portrait slot. Until a photo is supplied, this card shows the same facts as a record. -->
+          <aside class="id-card" aria-label="Quick facts">
+            <div class="id-card__mark" aria-hidden="true">OJ</div>
+            <dl class="id-card__fields">
+              <div><dt>Name</dt><dd>Obeng Joel</dd></div>
+              <div><dt>Based in</dt><dd>Ghana</dd></div>
+              <div><dt>Trained as</dt><dd>B.Ed. JHS teacher, Integrated Science and ICT</dd></div>
+              <div><dt>Founded</dt><dd>Jotech IT Hub</dd></div>
+              <div><dt>Open to</dt><dd>Software and junior web development, IT support, ICT administration, database assistance, technical support, graphic design</dd></div>
+            </dl>
+          </aside>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           EXPERIENCE AND LEADERSHIP
+      ============================================================= -->
+      <section class="section" id="experience" aria-labelledby="experience-heading">
+        <div class="container">
+          <header class="section__head">
+            <p class="section__eyebrow mono">Experience and leadership</p>
+            <h2 class="section__title" id="experience-heading">Where I've worked, taught and led</h2>
+          </header>
+
+          <div class="register-groups">
+            <div class="register-group">
+              <h3 class="subhead">Experience</h3>
+              <ol class="register">
+                <li class="register__row">
+                  <p class="register__date mono">Jun 2025 – present</p>
+                  <div>
+                    <h4 class="register__title">Founder and Digital Skills Trainer, Jotech IT Hub</h4>
+                    <p>Hands-on training in Microsoft Office, Google tools, graphic design and ICT. I write the training materials and provide digital content and technology support for individuals and student organisations.</p>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">Completed Nov 2026</p>
+                  <div>
+                    <h4 class="register__title">Data Visualization Trainee, Excelerate <span class="register__where">(remote internship)</span></h4>
+                    <p>Data preparation, exploratory analysis and dashboards. Team Project Lead. Awarded the certificate as a <strong>Star Performer</strong>.</p>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">Nov 2025 – Mar 2026</p>
+                  <div>
+                    <h4 class="register__title">Computing Teacher Intern, Mamtech Practice JHS</h4>
+                    <p>Taught Computing to Basic 8 with practical lessons, and prepared lesson plans, assessments and digital resources.</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+
+            <div class="register-group">
+              <h3 class="subhead">Leadership</h3>
+              <ol class="register">
+                <li class="register__row">
+                  <p class="register__date mono">Mar – Nov 2025</p>
+                  <div>
+                    <h4 class="register__title">SRC Vice President, Mampong Technical College of Education</h4>
+                    <p>Secured a campus Wi-Fi system, laid the foundation for a permanent SRC secretariat, and organised the 18th SRC Week Celebration.</p>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">Aug 2024 – Sep 2025</p>
+                  <div>
+                    <h4 class="register__title">President, GNAAS MTCE Chapter</h4>
+                    <p>Renovated the association's office and organised an alumni homecoming.</p>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">MTCE</p>
+                  <div>
+                    <h4 class="register__title">Deputy Course Representative and departmental editor, ICT and Science Department</h4>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">Jul 2023</p>
+                  <div>
+                    <h4 class="register__title">Best Graphic Designer of the Year</h4>
+                  </div>
+                </li>
+              </ol>
+
+              <h3 class="subhead">Education</h3>
+              <ol class="register">
+                <li class="register__row">
+                  <p class="register__date mono">Jan 2022 – Aug 2026</p>
+                  <div>
+                    <h4 class="register__title">Bachelor of Education, Junior High School (Integrated Science and ICT)</h4>
+                    <p>Mampong Technical College of Education</p>
+                  </div>
+                </li>
+                <li class="register__row">
+                  <p class="register__date mono">Sep 2018 – Oct 2021</p>
+                  <div>
+                    <h4 class="register__title">WASSCE, General Science</h4>
+                    <p>Konongo Odumase Senior High School</p>
+                  </div>
+                </li>
+              </ol>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           SKILLS
+      ============================================================= -->
+      <section class="section section--alt" id="skills" aria-labelledby="skills-heading">
+        <div class="container">
+          <header class="section__head">
+            <p class="section__eyebrow mono">Skills</p>
+            <h2 class="section__title" id="skills-heading">What I can do</h2>
+          </header>
+
+          <div class="skills">
+            <div class="skill-group">
+              <h3 class="skill-group__title">Build</h3>
+              <ul class="skill-group__list">
+                <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>PHP</li><li>MySQL</li><li>WordPress</li>
+                <li>Paystack integration</li><li>Git and GitHub</li><li>VS Code</li><li>XAMPP</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Design</h3>
+              <ul class="skill-group__list">
+                <li>Adobe Photoshop</li><li>Flyers and social graphics</li><li>Branding</li><li>Document layout</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Data</h3>
+              <ul class="skill-group__list">
+                <li>Excel</li><li>Power BI</li><li>Google Forms and Sheets</li><li>Data cleaning and reporting</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Networking and support</h3>
+              <p class="skill-group__note">A foundation I'm building on, through Cisco Networking Academy courses.</p>
+              <ul class="skill-group__list">
+                <li>IP addressing</li><li>Basic device configuration</li><li>Connectivity troubleshooting</li><li>Cisco Packet Tracer</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3 class="skill-group__title">Teaching</h3>
+              <ul class="skill-group__list">
+                <li>Digital skills training</li><li>Lesson design</li><li>Microsoft Office</li><li>Google Workspace</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CERTIFICATES
+           To add a "View" link once the PDF is in assets/certificates/:
+           <a class="cert__view" href="assets/certificates/FILE.pdf" target="_blank" rel="noopener">View<span class="visually-hidden"> certificate: NAME</span></a>
+      ============================================================= -->
+      <section class="section" id="certificates" aria-labelledby="certificates-heading">
+        <div class="container">
+          <header class="section__head">
+            <p class="section__eyebrow mono">Certificates</p>
+            <h2 class="section__title" id="certificates-heading">Courses I've completed</h2>
+          </header>
+
+          <ol class="certs">
+            <li class="cert">
+              <p class="cert__name">Fullstack PHP Developer <span class="cert__sub">(One Million Coders Program)</span></p>
+              <p class="cert__issuer">Startocode</p>
+              <p class="cert__date mono">28 Jul 2026</p>
+            </li>
+            <li class="cert cert--award">
+              <p class="cert__name">Data Visualization Trainee Early Remote Internship <span class="stamp stamp--inline">Star Performer</span></p>
+              <p class="cert__issuer">Excelerate, supported by Saint Louis University</p>
+              <p class="cert__date mono">5 Nov 2026</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">Networking Devices and Initial Configuration</p>
+              <p class="cert__issuer">Cisco Networking Academy, Ghana Digital Transformation Academy</p>
+              <p class="cert__date mono">16 Nov 2026</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">Networking Basics</p>
+              <p class="cert__issuer">Cisco Networking Academy</p>
+              <p class="cert__date mono">16 Sep 2026</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">Data Analytics with Power BI</p>
+              <p class="cert__issuer">Elotech IT Consult</p>
+              <p class="cert__date mono">10 Aug 2025</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">AI for Creative Industries Workshop</p>
+              <p class="cert__issuer">Excelerate, supported by Saint Louis University</p>
+              <p class="cert__date mono">26 Nov 2026</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">Money Mastery: Learn to Manage and Grow Your Finances</p>
+              <p class="cert__issuer">Excelerate, supported by Saint Louis University</p>
+              <p class="cert__date mono">16 Dec 2026</p>
+            </li>
+            <li class="cert">
+              <p class="cert__name">Microsoft Office Suite</p>
+              <p class="cert__issuer">Elotech IT Consult</p>
+              <p class="cert__date mono">Mar 2025</p>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- ============================================================
+           CONTACT
+      ============================================================= -->
+      <section class="section section--ink" id="contact" aria-labelledby="contact-heading">
+        <div class="container contact">
+          <div class="contact__intro">
+            <p class="section__eyebrow mono">Contact</p>
+            <h2 class="section__title" id="contact-heading">Have a process that still runs on paper?</h2>
+            <p>Tell me how it works today. I'm also open to junior developer, IT support and design roles.</p>
+            <p class="contact__email">
+              <a href="mailto:obengjoel09@gmail.com">obengjoel09@gmail.com</a>
+            </p>
+            <ul class="contact__links">
+              <li><a href="https://www.linkedin.com/in/obeng-joel-3a3b002bb" target="_blank" rel="noopener noreferrer">LinkedIn<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li><a href="https://github.com/Obeng-Joel" target="_blank" rel="noopener noreferrer">GitHub<span class="visually-hidden"> (opens in a new tab)</span></a></li>
+              <li><a href="https://www.pinterest.com/obeng-joel/" target="_blank" rel="noopener noreferrer">Pinterest<span class="visually-hidden"> (opens in a new tab)</span></a></li>
             </ul>
           </div>
 
-          <div class="hero__media reveal">
-            <div class="avatar-frame">
-              <img
-                class="avatar"
-                src="assets/images/avatar-placeholder.svg"
-                alt="Portrait placeholder for Your Name"
-                width="480"
-                height="480"
-              />
+          <!--
+            Contact form. It stays hidden until a Formspree endpoint is added:
+            put the URL in data-endpoint, e.g. data-endpoint="https://formspree.io/f/abcdwxyz",
+            and main.js will show the form and send messages through it.
+          -->
+          <form class="contact-form" id="contact-form" data-endpoint="" novalidate hidden>
+            <div class="form-field">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-error" />
+              <span class="form-error" id="name-error"></span>
             </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         ABOUT
-    ============================================================= -->
-      <section class="section" id="about" aria-labelledby="about-heading">
-        <div class="container">
-          <p class="section__eyebrow reveal">Get To Know Me</p>
-          <h2 class="section__title" id="about-heading">About Me</h2>
-
-          <div class="about__grid">
-            <div class="about__text reveal">
-              <p>
-                Replace this paragraph with a short introduction: where you're
-                from, what you studied, and what got you into software
-                development. Keep it to two or three sentences that sound like
-                you, not a résumé.
-              </p>
-              <p>
-                Use this second paragraph to describe the kind of work you enjoy
-                most — for example, front-end interfaces, backend systems, or
-                full-stack products — and what you're looking for next, such as
-                an internship, a full-time role, or freelance work.
-              </p>
-              <ul class="about__facts">
-                <li><strong>Location:</strong> Your City, Country</li>
-                <li><strong>Focus:</strong> Web Development</li>
-                <li><strong>Currently:</strong> Open to opportunities</li>
-              </ul>
+            <div class="form-field">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="email-error" />
+              <span class="form-error" id="email-error"></span>
             </div>
-
-            <dl class="about__stats reveal">
-              <div class="stat-card">
-                <dt class="stat-card__value">3+</dt>
-                <dd class="stat-card__label">Years Learning &amp; Building</dd>
-              </div>
-              <div class="stat-card">
-                <dt class="stat-card__value">10+</dt>
-                <dd class="stat-card__label">Projects Completed</dd>
-              </div>
-              <div class="stat-card">
-                <dt class="stat-card__value">100%</dt>
-                <dd class="stat-card__label">Committed to Quality</dd>
-              </div>
-            </dl>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         SKILLS
-    ============================================================= -->
-      <section
-        class="section section--alt"
-        id="skills"
-        aria-labelledby="skills-heading"
-      >
-        <div class="container">
-          <p class="section__eyebrow reveal">What I Work With</p>
-          <h2 class="section__title" id="skills-heading">Skills &amp; Tools</h2>
-
-          <div class="skills__grid">
-            <div class="skill-group reveal">
-              <h3 class="skill-group__title">Languages</h3>
-              <ul class="tag-list">
-                <li class="tag">HTML5</li>
-                <li class="tag">CSS3</li>
-                <li class="tag">JavaScript</li>
-                <li class="tag">Python</li>
-                <li class="tag">SQL</li>
-              </ul>
+            <div class="form-field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" rows="5" required aria-describedby="message-error"></textarea>
+              <span class="form-error" id="message-error"></span>
             </div>
-
-            <div class="skill-group reveal">
-              <h3 class="skill-group__title">Tools &amp; Platforms</h3>
-              <ul class="tag-list">
-                <li class="tag">Git &amp; GitHub</li>
-                <li class="tag">VS Code</li>
-                <li class="tag">Figma</li>
-                <li class="tag">npm</li>
-                <li class="tag">Linux</li>
-              </ul>
+            <!-- Honeypot: hidden from people; bots that fill every field get rejected by Formspree -->
+            <div class="form-trap" aria-hidden="true">
+              <label for="_gotcha">Leave this empty</label>
+              <input type="text" id="_gotcha" name="_gotcha" tabindex="-1" autocomplete="off" />
             </div>
-
-            <div class="skill-group reveal">
-              <h3 class="skill-group__title">Concepts</h3>
-              <ul class="tag-list">
-                <li class="tag">Responsive Design</li>
-                <li class="tag">Accessibility</li>
-                <li class="tag">REST APIs</li>
-                <li class="tag">Testing</li>
-                <li class="tag">Performance</li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         PROJECTS
-         To add a project: duplicate one <article class="project-card">
-         block and edit its content. See README.md for full instructions.
-    ============================================================= -->
-      <section class="section" id="projects" aria-labelledby="projects-heading">
-        <div class="container">
-          <p class="section__eyebrow reveal">My Recent Work</p>
-          <h2 class="section__title" id="projects-heading">Projects</h2>
-
-          <div class="projects__grid">
-            <!-- PROJECT CARD START -->
-            <article class="project-card reveal">
-              <img
-                class="project-card__image"
-                src="assets/images/project-placeholder-1.svg"
-                alt="Preview screenshot of Project One"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <div class="project-card__body">
-                <h3 class="project-card__title">Project One</h3>
-                <p class="project-card__text">
-                  A short, honest description of what this project does, the
-                  problem it solves, and your role in building it.
-                </p>
-                <ul class="tag-list tag-list--sm">
-                  <li class="tag">HTML</li>
-                  <li class="tag">CSS</li>
-                  <li class="tag">JavaScript</li>
-                </ul>
-                <div class="project-card__links">
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source Code</a
-                  >
-                </div>
-              </div>
-            </article>
-            <!-- PROJECT CARD END -->
-
-            <!-- PROJECT CARD START -->
-            <article class="project-card reveal">
-              <img
-                class="project-card__image"
-                src="assets/images/project-placeholder-2.svg"
-                alt="Preview screenshot of Project Two"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <div class="project-card__body">
-                <h3 class="project-card__title">Project Two</h3>
-                <p class="project-card__text">
-                  A short, honest description of what this project does, the
-                  problem it solves, and your role in building it.
-                </p>
-                <ul class="tag-list tag-list--sm">
-                  <li class="tag">Python</li>
-                  <li class="tag">API</li>
-                </ul>
-                <div class="project-card__links">
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source Code</a
-                  >
-                </div>
-              </div>
-            </article>
-            <!-- PROJECT CARD END -->
-
-            <!-- PROJECT CARD START -->
-            <article class="project-card reveal">
-              <img
-                class="project-card__image"
-                src="assets/images/project-placeholder-3.svg"
-                alt="Preview screenshot of Project Three"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <div class="project-card__body">
-                <h3 class="project-card__title">Project Three</h3>
-                <p class="project-card__text">
-                  A short, honest description of what this project does, the
-                  problem it solves, and your role in building it.
-                </p>
-                <ul class="tag-list tag-list--sm">
-                  <li class="tag">JavaScript</li>
-                  <li class="tag">Node.js</li>
-                </ul>
-                <div class="project-card__links">
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Live Demo</a
-                  >
-                  <a
-                    class="link-arrow"
-                    href="#"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >Source Code</a
-                  >
-                </div>
-              </div>
-            </article>
-            <!-- PROJECT CARD END -->
-          </div>
-        </div>
-      </section>
-
-      <!-- ============================================================
-         CONTACT
-    ============================================================= -->
-      <section
-        class="section section--alt"
-        id="contact"
-        aria-labelledby="contact-heading"
-      >
-        <div class="container">
-          <p class="section__eyebrow reveal">Get In Touch</p>
-          <h2 class="section__title" id="contact-heading">Contact Me</h2>
-          <p class="section__intro reveal">
-            I'm currently open to new opportunities. Whether you have a question
-            or just want to say hi, my inbox is always open.
-          </p>
-
-          <div class="contact__grid">
-            <form class="contact-form reveal" id="contact-form" novalidate>
-              <div class="form-field">
-                <label for="name">Name</label>
-                <input
-                  type="text"
-                  id="name"
-                  name="name"
-                  autocomplete="name"
-                  required
-                />
-                <span class="form-error" id="name-error" role="alert"></span>
-              </div>
-
-              <div class="form-field">
-                <label for="email">Email</label>
-                <input
-                  type="email"
-                  id="email"
-                  name="email"
-                  autocomplete="email"
-                  required
-                />
-                <span class="form-error" id="email-error" role="alert"></span>
-              </div>
-
-              <div class="form-field">
-                <label for="subject">Subject</label>
-                <input
-                  type="text"
-                  id="subject"
-                  name="subject"
-                  autocomplete="off"
-                  required
-                />
-                <span class="form-error" id="subject-error" role="alert"></span>
-              </div>
-
-              <div class="form-field">
-                <label for="message">Message</label>
-                <textarea
-                  id="message"
-                  name="message"
-                  rows="5"
-                  required
-                ></textarea>
-                <span class="form-error" id="message-error" role="alert"></span>
-              </div>
-
-              <button class="btn btn--primary btn--block" type="submit">
-                Send Message
-              </button>
-
-              <p
-                class="form-status"
-                id="form-status"
-                role="status"
-                aria-live="polite"
-              ></p>
-
-              <p class="form-note">
-                Note: this form validates input in the browser but is not yet
-                wired to a backend. Connect it to a service such as Formspree,
-                EmailJS, or your own API endpoint — see README.md for
-                instructions.
-              </p>
-            </form>
-
-            <div class="contact-info reveal">
-              <h3 class="contact-info__title">Other ways to reach me</h3>
-              <ul class="contact-info__list">
-                <li>
-                  <span class="contact-info__label">Email</span>
-                  <a href="mailto:you@example.com">you@example.com</a>
-                </li>
-                <li>
-                  <span class="contact-info__label">Location</span>
-                  <span>Your City, Country</span>
-                </li>
-                <li>
-                  <span class="contact-info__label">GitHub</span>
-                  <a
-                    href="https://github.com/yourusername"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >github.com/yourusername</a
-                  >
-                </li>
-                <li>
-                  <span class="contact-info__label">LinkedIn</span>
-                  <a
-                    href="https://www.linkedin.com/in/yourusername"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    >linkedin.com/in/yourusername</a
-                  >
-                </li>
-              </ul>
-            </div>
-          </div>
+            <button class="btn btn--light btn--block" type="submit">Send message</button>
+            <p class="form-status" id="form-status" role="status" aria-live="polite"></p>
+          </form>
         </div>
       </section>
     </main>
 
     <!-- ============================================================
-       FOOTER
-  ============================================================= -->
+         FOOTER
+    ============================================================= -->
     <footer class="site-footer">
       <div class="container site-footer__inner">
-        <p>&copy; <span id="year"></span> Your Name. All rights reserved.</p>
-        <a class="back-to-top" href="#top">Back to top ↑</a>
+        <p>&copy; <span id="year">2026</span> Obeng Joel</p>
+        <p class="mono site-footer__built">Hand-built with HTML, CSS and JavaScript</p>
+        <a class="back-to-top" href="#top">Back to top</a>
       </div>
     </footer>
 

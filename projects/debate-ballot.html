@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case study: Inter-College Debate Ballot · Obeng Joel</title>
+    <meta
+      name="description"
+      content="A front-end ballot draw for a four-college debate: random numbers that never repeat, automatic pairing and a printable results sheet."
+    />
+    <link rel="canonical" href="https://obeng-joel.github.io/Obeng-joel-portofolio/projects/debate-ballot.html" />
+    <meta property="og:type" content="article" />
+    <meta property="og:url" content="https://obeng-joel.github.io/Obeng-joel-portofolio/projects/debate-ballot.html" />
+    <meta property="og:title" content="Case study: Inter-College Debate Ballot" />
+    <meta property="og:description" content="A fair, visible ballot draw that runs in any browser." />
+    <meta property="og:image" content="https://obeng-joel.github.io/Obeng-joel-portofolio/assets/images/social-preview.jpg" />
+    <meta property="og:site_name" content="Obeng Joel" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#F5F7FA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0A1628" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="../assets/images/favicon.svg" />
+    <link rel="icon" type="image/png" href="../assets/images/favicon.png" />
+    <link rel="apple-touch-icon" href="../assets/images/apple-touch-icon.png" />
+    <link rel="preload" href="../fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem("theme");
+          if (t !== "light" && t !== "dark") {
+            t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+          }
+          document.documentElement.setAttribute("data-theme", t);
+        } catch (e) {}
+        document.documentElement.classList.add("js-enabled");
+      })();
+    </script>
+    <link rel="stylesheet" href="../css/style.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to main content</a>
+
+    <header class="site-header" id="top">
+      <div class="container site-header__inner">
+        <a class="logo" href="../index.html">Obeng&nbsp;Joel</a>
+        <nav class="nav" aria-label="Primary">
+          <ul class="nav__list" id="nav-list">
+            <li><a class="nav__link is-active" href="../index.html#work" aria-current="true">Work</a></li>
+            <li><a class="nav__link" href="../index.html#about">About</a></li>
+            <li><a class="nav__link" href="../index.html#experience">Experience</a></li>
+            <li><a class="nav__link" href="../index.html#skills">Skills</a></li>
+            <li><a class="nav__link" href="../index.html#certificates">Certificates</a></li>
+            <li><a class="nav__link" href="../index.html#contact">Contact</a></li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch to dark theme" hidden>
+            <svg class="icon icon--moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20.5 14.6A8.5 8.5 0 0 1 9.4 3.5a8.5 8.5 0 1 0 11.1 11.1Z" /></svg>
+            <svg class="icon icon--sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" /><path d="M12 1.8v2.6M12 19.6v2.6M4.8 4.8l1.8 1.8M17.4 17.4l1.8 1.8M1.8 12h2.6M19.6 12h2.6M4.8 19.2l1.8-1.8M17.4 6.6l1.8-1.8" /></svg>
+          </button>
+          <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-list" aria-label="Open navigation menu">
+            <span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span><span class="nav-toggle__bar"></span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" class="case">
+      <article class="container">
+        <a class="case__back" href="../index.html#work">← All work</a>
+        <p class="section__eyebrow mono">Case study 03</p>
+        <h1 class="case__title">Inter-College Debate Ballot</h1>
+        <p class="case__lede">
+          A digital draw for a four-college debate. Each college draws a number in front of
+          everyone, the app pairs the opponents, and a results sheet is ready to print.
+        </p>
+
+        <dl class="case__facts">
+          <div><dt>Built by</dt><dd>Obeng Joel</dd></div>
+          <div><dt>For</dt><dd>An inter-college debate, MTCE SRC celebration</dd></div>
+          <div><dt>Stack</dt><dd class="mono">HTML · CSS · JavaScript</dd></div>
+          <div><dt>Runs on</dt><dd>Any browser, no server</dd></div>
+        </dl>
+
+        <div class="case__body">
+          <h2>The problem</h2>
+          <p>
+            A debate between four colleges needs a draw that everyone can see is fair: which
+            college argues for the motion, which argues against, and who faces whom. The app
+            replaces drawing ballot papers from a box with a draw on screen, and produces the
+            results sheet itself.
+          </p>
+
+          <h2>Who it was for</h2>
+          <p>
+            The organisers and the four colleges taking part (Mamtech, St. Louis, Monico and
+            GHAMMCOE), and the audience watching the draw.
+          </p>
+
+          <h2>What I built</h2>
+          <ul>
+            <li>Pick a college, press Draw, and a card flips to reveal its number and side.</li>
+            <li>Ballots 1 and 3 debate motion A; ballots 2 and 4 debate motion B. Each pair argues opposite sides.</li>
+            <li>A progress bar, a confirmation before resetting, and a final pairing sheet that can be printed or downloaded as JSON.</li>
+            <li>A dark mode that remembers the choice.</li>
+          </ul>
+
+          <h2>The hard decision: draw from what's left</h2>
+          <div class="decision">
+            <p>
+              A simple random number from 1 to 4 can repeat, and then you have to draw again in
+              front of the audience, which looks like the draw is being fixed.
+            </p>
+            <p>
+              Instead, the app keeps a list of the numbers still available. Each draw picks one at
+              random from that list and removes it, and a college that has drawn is locked out. A
+              number can never repeat, nobody ever redraws, and the last college automatically gets
+              the last number. When the second college of a pair draws, the app links the two as
+              opponents.
+            </p>
+            <p>
+              I also kept it front-end only, with no server or database, so it runs from a single
+              laptop at the venue and can be published on GitHub Pages.
+            </p>
+          </div>
+        </div>
+
+        <div class="case__shots">
+          <figure>
+            <img class="frame" src="../assets/images/work/ballot-draw-640.webp"
+              srcset="../assets/images/work/ballot-draw-640.webp 640w, ../assets/images/work/ballot-draw-1200.webp 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="750" loading="lazy" decoding="async"
+              alt="Halfway through the draw: two colleges have drawn numbers 2 and 4, two are still waiting." />
+            <figcaption>Halfway: drawn colleges are locked, the others wait their turn.</figcaption>
+          </figure>
+          <figure>
+            <img class="frame" src="../assets/images/work/ballot-results-640.webp"
+              srcset="../assets/images/work/ballot-results-640.webp 640w, ../assets/images/work/ballot-results-1200.webp 1200w"
+              sizes="(min-width: 768px) 50vw, 100vw" width="1200" height="750" loading="lazy" decoding="async"
+              alt="The final pairing sheet listing each college's number, side, opponent, group and motion." />
+            <figcaption>The pairing sheet, ready to print.</figcaption>
+          </figure>
+        </div>
+
+        <div class="case__links">
+          <a class="btn btn--primary" href="https://obeng-joel.github.io/Mamtech-src-ballot/" target="_blank" rel="noopener noreferrer">Live demo<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="btn btn--outline" href="https://github.com/Obeng-Joel/Mamtech-src-ballot" target="_blank" rel="noopener noreferrer">Source code<span class="visually-hidden"> (opens in a new tab)</span></a>
+          <a class="btn btn--outline" href="accommodation-booking.html">Next: accommodation booking</a>
+        </div>
+      </article>
+    </main>
+
+
+    <footer class="site-footer">
+      <div class="container site-footer__inner">
+        <p>&copy; <span id="year">2026</span> Obeng Joel</p>
+        <p class="mono site-footer__built">Hand-built with HTML, CSS and JavaScript</p>
+        <a class="back-to-top" href="#top">Back to top</a>
+      </div>
+    </footer>
+    <script src="../js/main.js" defer></script>
+  </body>
+</html>

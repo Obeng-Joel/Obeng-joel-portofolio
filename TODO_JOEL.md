@@ -1,124 +1,96 @@
 # TODO for Joel
 
 Things I need from you, or need you to decide. Anything listed here is
-left off the site until you answer. Last updated: 18 December 2026
-(Phase 0 audit).
+left off the site until you answer. Updated 18 December 2026, end of
+Phase 5.
+
+## Done (from earlier rounds)
+
+- Design direction: **A, "From paper to screen"** (your choice).
+- Email: **obengjoel09@gmail.com** is used everywhere (your choice).
+- GitHub Pages is already on for the ballot and the store, so the live demos work.
 
 ## 1. Files to put in `_incoming/`
 
-The folders exist now but are all empty. `_incoming/` and `_reference/`
-are in `.gitignore`, so nothing in them is ever committed.
+`_incoming/` and `_reference/` are in `.gitignore`, so nothing in them is committed.
 
-- [ ] `_incoming/cv/`: your latest CV as a PDF. If it contains your phone
-      number or any referee's name, phone or email, please also send a public
-      version with those removed and "References available on request".
-      Until then, the Download CV button stays hidden. The current file
-      `assets/cv/your-name-cv.pdf` is the template's placeholder and will be
-      deleted.
-- [ ] `_incoming/certificates/`: one PDF per certificate. I'll name them in
-      the order of section 4 of the brief. If you have no file for the
-      Microsoft Office Suite certificate (Elotech, March 2025), it will be
-      listed without a "View" button.
-- [ ] `_incoming/photo/`: a portrait of yourself, ideally at least
-      800 × 1000 px and not cropped tight.
-- [ ] `_incoming/projects/`: screenshots. **Invented data only**: no real
-      students, patients or payments.
-  - [ ] MTCE accommodation booking (form, payment step, receipt)
-  - [ ] Nyagyam scan centre system (any screens that exist; dummy patients)
-  - [ ] Scan-centre discovery form (the repo's `docs/*.png` may be usable;
-        I'll check them for real client details in Phase 2)
-  - [ ] Debate ballot (I can take these myself from the live demo)
-  - [ ] E-Millennial Store (I can take these myself from the live demo)
-  - [ ] Student Registration Portal (made-up students only)
-  - [ ] GNAAS Mamtech website (I can take this myself from the live site)
-  - [ ] **Student Academic Performance Dashboard (Power BI)**: needed, or
-        the card stays off the site
-- [ ] `_incoming/designs/`: at least **4** flyers or graphics, or the
-      design gallery won't be built.
-- [ ] `_reference/`: **screenshots of the Behance and Dribbble work you
-      like.** I couldn't see those sites. See "Design research" below.
+- [ ] **CV** in `_incoming/cv/`. If it has your phone number or any referee's
+      details, please send a public version with "References available on
+      request". **Right now there is no Download CV button anywhere**, because a
+      button that gives a 404 is worse than none. As soon as the CV arrives, I'll
+      add the button to the header and the hero.
+- [ ] **Certificates** in `_incoming/certificates/`. All 8 are listed on the site
+      already, but without "View" buttons until I have the files.
+- [ ] **Portrait** in `_incoming/photo/`. The About section shows a designed
+      "record card" with your initials until then.
+- [ ] **Screenshots, with invented data only**, in `_incoming/projects/`:
+  - [ ] Nyagyam scan centre system screens (the case study only shows the
+        discovery form for now)
+  - [ ] Student Registration Portal (made-up students)
+  - [ ] **Power BI Student Academic Performance Dashboard**. Not on the site
+        yet; a screenshot will add it to "More work".
+- [ ] **Designs** in `_incoming/designs/`. At least 4 pieces are needed before
+      a gallery is built.
+- [ ] **Behance/Dribbble screenshots** in `_reference/`. Those sites blocked me,
+      so DESIGN.md's reference section is still empty.
 
 ## 2. Decisions and facts to confirm
 
-- [ ] **Which email address?** The brief gives `obengjoel609@gmail.com` as
-      your email, but the form error message says `obengjoel09@gmail.com`.
-      I'll use **obengjoel609@gmail.com** everywhere unless you say
-      otherwise.
-- [ ] **Formspree endpoint.** Create a form at formspree.io and send me the
-      URL (it looks like `https://formspree.io/f/xxxxxxx`). Until then, the
-      contact section shows your email address instead of a form.
-- [ ] **Template skills.** I'm removing Python, Figma, npm, Linux, Node.js and
-      Testing, plus the template's "Responsive Design / Accessibility /
-      REST APIs / Performance" tags. Tell me if any of them should come
-      back.
-- [ ] **Two debate repositories.** `Mamtech-src-ballot` and `src_debate`
-      both serve a page titled "Mamtech SRC WEEK CELEBRATION". Which one
-      should the portfolio link to? Is the other an older copy?
-- [ ] **Scan centre system code.** I couldn't find a public repo for the
-      management system itself, only `scan-forms`. Should it stay private?
-      I'll show only "Case study" and the discovery-form source link.
-- [ ] **GNAAS website: what was your role?** Did you build the whole
-      WordPress site, the theme, or the content? I'll describe only what
-      you confirm.
-- [ ] **Ballot "hard technical decision".** The README and code don't
-      record a real trade-off. The nearest candidates are (a) keeping it
-      front-end only, with no server, so it works offline at the venue, and
-      (b) drawing from the list of remaining numbers so a number can never
-      repeat. Which is true, or what was the real hard part?
+- [ ] **Formspree endpoint.** Until I have it, the contact section shows your
+      email address and the form stays hidden. When you have it, put the URL in
+      `data-endpoint` on the form (README.md explains how) or send it to me.
+- [ ] **Template skills.** Python, Figma, npm, Linux, Node.js and Testing are
+      removed. Tell me if any of them should come back.
+- [ ] **Two debate repos.** `Mamtech-src-ballot` (linked) and `src_debate`
+      both serve "Mamtech SRC WEEK CELEBRATION". Is `src_debate` an older copy?
+- [ ] **Ballot: rules don't match.** The app's code makes 1 and 2 argue *for*
+      and 3 and 4 *against*, so each pair (1 vs 3, 2 vs 4) argues opposite
+      sides. The app's "How the draw works" box and its README say "1 and 3 ...
+      argue for". The site describes what the code does. You may want to fix
+      the text in that repo.
+- [ ] **Ballot "hard decision".** I wrote it from the code: drawing from the
+      remaining numbers so nothing repeats, and keeping it front-end only so it
+      runs on one laptop. Please confirm that's how you'd describe it, or tell me
+      the real hard part.
+- [ ] **GNAAS website: what was your role?** It currently just says "The
+      chapter's WordPress website." Tell me what you did (built it, theme,
+      content) and I'll say so. I didn't use a screenshot of it, because its
+      hero photo shows real, recognisable students.
+- [ ] **LinkedIn link.** LinkedIn blocks automated checks, so please click it
+      once on the site to confirm it opens your profile.
 
 ## 3. Privacy problem in another repo (please act)
 
-- [ ] **`Portal-Website/Uploads/` is public and contains 8 images (about
-      8 MB).** If any of them are real students' photos, they are readable
-      by anyone right now. Deleting them in a new commit is not enough,
-      because old commits still contain them. The safest fix is to remove
-      the files, rewrite the history (or delete and re-create the repo), and
-      add `Uploads/` to `.gitignore`. I can walk you through it. Until you
-      confirm it's done, the portfolio won't link that repo's source code.
-- For information only: the other repos look safe. The only keys
-  committed are Paystack `pk_test_` (public, test-mode) keys. The
-  `config.php` files hold the local XAMPP defaults (`root`, empty
-  password), not real passwords. Keep it that way: never commit a
-  `sk_live_` / `sk_test_` key.
+- [ ] **`Portal-Website/Uploads/` is public and contains 8 images (about 8 MB).**
+      If any are real students' photos, they're readable by anyone now, and
+      deleting them in a new commit isn't enough, because old commits keep them.
+      The safest fix is to remove the files, rewrite the history (or delete and
+      re-create the repo), and add `Uploads/` to `.gitignore`. The portfolio
+      says "Source private for now" until you confirm.
+- For information only: the other repos only contain Paystack `pk_test_`
+  (public, test-mode) keys and local XAMPP defaults. No real secrets.
 
-## 4. Projects waiting for your OK before they go on the site
+## 4. Projects waiting for your OK
 
 - [ ] Jotech Voting System (PHP, MySQL, admin panel)
 - [ ] Ultimate Academy school website (client project; an `ultimateacademy`
-      repo with GitHub Pages exists)
+      repo with Pages exists)
 - [ ] Student Population Management System (in progress)
 
-## 5. Live demos: good news
+## 5. After publishing
 
-GitHub Pages is **already switched on** for both front-end projects, and
-both load:
+- [ ] **Lighthouse scores.** Node isn't installed on this PC, so I couldn't run
+      Lighthouse. After the site is live, I'll run Google's PageSpeed Insights on
+      the real URL and report the four numbers.
 
-- Debate ballot: https://obeng-joel.github.io/Mamtech-src-ballot/
-- E-Millennial Store: https://obeng-joel.github.io/first-project/
-
-No steps are needed. For future repos, the steps are: repo → **Settings** →
-**Pages** → Source: "Deploy from a branch" → Branch `main`, folder `/ (root)`
-→ **Save**, then wait about a minute. Small extra: the store's browser
-tab title is "JOEL WORK". You may want to rename it to "The E-Millennial
-Store" in that repo's `index.html`.
-
-## 6. CV vs certificates differences
-
-Can't check yet because there's no CV in `_incoming/cv/`. Already known from
-your brief: the CV says June 2025 for Power BI, the certificate says
-10 August 2025. The site will use **10 August 2025**.
-
-## 7. Small fixes in other repos (optional)
+## 6. Small fixes in other repos (optional)
 
 - `scan-forms/README.md` still says `git clone https://github.com/YOUR-USERNAME/scan-centre-brief.git`.
-- `mtce-accomodation/README.md` section 5 says booking references are
-  sequential (MTCE-00001), but `api/submit_booking.php` now makes random
-  ones (MTCE-XXXXXXXX). The README is out of date.
+- `mtce-accomodation/README.md` says references are sequential (MTCE-00001),
+  but the code now makes random ones (MTCE-XXXXXXXX).
+- The E-Millennial Store's browser tab title is "JOEL WORK".
 
-## 8. Design research
+## 7. CV vs certificates
 
-Behance returned **403 Forbidden** for every page, including search.
-Dribbble returned page text (shot titles and tags) but **no images**. So I
-haven't seen any of the reference designs, and DESIGN.md doesn't
-describe them. Please save screenshots into `_reference/` (2–4 per
-reference you like) and I'll study them and update DESIGN.md.
+Not checked yet (no CV). Known already: the CV says June 2025 for Power BI, the
+certificate says 10 August 2025. The site uses **10 August 2025**.

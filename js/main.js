@@ -1,21 +1,26 @@
 /**
  * main.js
- * Vanilla JavaScript only — no external dependencies.
+ * Vanilla JavaScript only: no libraries, no build step.
+ * Everything here is progressive enhancement. The site is complete
+ * and readable with JavaScript turned off.
  *
  * Handles:
+ *  - Theme toggle (system setting first, then the visitor's saved choice)
+ *  - The hero "paper to screen" animation (plays once, skipped for reduced motion)
  *  - Mobile navigation toggle
  *  - Scroll-spy active nav link
- *  - Smooth-scroll offset for sticky header
- *  - Scroll-reveal animations (progressive enhancement)
- *  - Contact form client-side validation
+ *  - Gentle reveal for screenshots
+ *  - Contact form: validation + Formspree sending (only when an endpoint is set)
  *  - Footer year
  */
 (function () {
   "use strict";
 
-  // Mark that JS is available so CSS can safely enable reveal animations.
-  // (Content stays fully visible if JS fails to load — see .reveal in CSS.)
-  document.documentElement.classList.add("js-enabled");
+  var root = document.documentElement;
+  root.classList.add("js-enabled");
+
+  var reduceMotion =
+    window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   /* ------------------------------------------------------------------
      Footer year
@@ -26,17 +31,78 @@
   }
 
   /* ------------------------------------------------------------------
+     Theme toggle
+     The inline script in <head> has already set data-theme before the
+     page painted. Here we only wire up the button and remember choices.
+  ------------------------------------------------------------------ */
+  var themeToggle = document.getElementById("theme-toggle");
+
+  function currentTheme() {
+    return root.getAttribute("data-theme") === "dark" ? "dark" : "light";
+  }
+
+  function labelThemeToggle() {
+    if (!themeToggle) return;
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    themeToggle.setAttribute("aria-label", "Switch to " + next + " theme");
+  }
+
+  if (themeToggle) {
+    themeToggle.hidden = false;
+    labelThemeToggle();
+
+    themeToggle.addEventListener("click", function () {
+      var next = currentTheme() === "dark" ? "light" : "dark";
+      root.setAttribute("data-theme", next);
+      try {
+        localStorage.setItem("theme", next);
+      } catch (e) {
+        /* private mode: the choice just won't be remembered */
+      }
+      labelThemeToggle();
+    });
+
+    // If the visitor hasn't chosen, follow live changes to the system setting
+    if (window.matchMedia) {
+      var mq = window.matchMedia("(prefers-color-scheme: dark)");
+      var onSystemChange = function (e) {
+        var saved = null;
+        try {
+          saved = localStorage.getItem("theme");
+        } catch (err) {}
+        if (saved) return;
+        root.setAttribute("data-theme", e.matches ? "dark" : "light");
+        labelThemeToggle();
+      };
+      if (mq.addEventListener) mq.addEventListener("change", onSystemChange);
+    }
+  }
+
+  /* ------------------------------------------------------------------
+     Hero ledger: the one memorable moment.
+     The finished record is the default state in CSS, so no-JS and
+     reduced-motion visitors simply see it. Here we play the change once.
+  ------------------------------------------------------------------ */
+  var ledger = document.querySelector(".ledger");
+  if (ledger && !reduceMotion) {
+    ledger.classList.add("ledger--play");
+  }
+
+  /* ------------------------------------------------------------------
      Mobile navigation toggle
   ------------------------------------------------------------------ */
   var navToggle = document.getElementById("nav-toggle");
   var navList = document.getElementById("nav-list");
   var nav = navToggle ? navToggle.closest("header").querySelector(".nav") : null;
 
-  function closeNav() {
+  function closeNav(returnFocus) {
     if (!navToggle || !nav) return;
+    var wasOpen = nav.classList.contains("is-open");
     navToggle.setAttribute("aria-expanded", "false");
     navToggle.setAttribute("aria-label", "Open navigation menu");
     nav.classList.remove("is-open");
+    document.body.style.overflow = "";
+    if (wasOpen && returnFocus) navToggle.focus();
   }
 
   function openNav() {
@@ -44,45 +110,43 @@
     navToggle.setAttribute("aria-expanded", "true");
     navToggle.setAttribute("aria-label", "Close navigation menu");
     nav.classList.add("is-open");
+    document.body.style.overflow = "hidden"; // stop the page scrolling behind the menu
+    var first = nav.querySelector("a");
+    if (first) first.focus();
   }
 
   if (navToggle && nav) {
     navToggle.addEventListener("click", function () {
-      var isOpen = navToggle.getAttribute("aria-expanded") === "true";
-      if (isOpen) {
-        closeNav();
+      if (navToggle.getAttribute("aria-expanded") === "true") {
+        closeNav(false);
       } else {
         openNav();
       }
     });
 
-    // Close menu after a nav link is clicked (mobile)
     if (navList) {
       navList.querySelectorAll("a").forEach(function (link) {
-        link.addEventListener("click", closeNav);
+        link.addEventListener("click", function () {
+          closeNav(false);
+        });
       });
     }
 
-    // Close on Escape key
     document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") {
-        closeNav();
-      }
+      if (e.key === "Escape") closeNav(true);
     });
 
-    // Close if the viewport is resized back to desktop width
     window.addEventListener("resize", function () {
-      if (window.innerWidth > 768) {
-        closeNav();
-      }
+      if (window.innerWidth >= 768) closeNav(false);
     });
   }
 
   /* ------------------------------------------------------------------
      Scroll-spy: highlight the nav link for the section in view
+     (only links that point to a section on this page)
   ------------------------------------------------------------------ */
   var sections = document.querySelectorAll("main section[id]");
-  var navLinks = document.querySelectorAll(".nav__link");
+  var navLinks = document.querySelectorAll('.nav__link[href^="#"]');
 
   function setActiveLink(id) {
     navLinks.forEach(function (link) {
@@ -96,25 +160,22 @@
     });
   }
 
-  if ("IntersectionObserver" in window && sections.length) {
+  if ("IntersectionObserver" in window && sections.length && navLinks.length) {
     var spyObserver = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) {
-            setActiveLink(entry.target.id);
-          }
+          if (entry.isIntersecting) setActiveLink(entry.target.id);
         });
       },
       { rootMargin: "-45% 0px -50% 0px", threshold: 0 }
     );
-
     sections.forEach(function (section) {
       spyObserver.observe(section);
     });
   }
 
   /* ------------------------------------------------------------------
-     Scroll-reveal animation (progressive enhancement)
+     Gentle reveal (used on screenshots only, not on every section)
   ------------------------------------------------------------------ */
   var revealEls = document.querySelectorAll(".reveal");
 
@@ -124,7 +185,9 @@
     });
   }
 
-  if ("IntersectionObserver" in window && revealEls.length) {
+  if (reduceMotion || !("IntersectionObserver" in window)) {
+    revealAll();
+  } else if (revealEls.length) {
     var revealObserver = new IntersectionObserver(
       function (entries, observer) {
         entries.forEach(function (entry) {
@@ -134,52 +197,40 @@
           }
         });
       },
-      // threshold 0 + a small negative bottom margin: reveal as soon as an
-      // element starts entering the viewport, so fast scrolls (fast wheel
-      // flicks, Page Down, End) can't skip past the trigger point.
       { threshold: 0, rootMargin: "0px 0px -5% 0px" }
     );
-
     revealEls.forEach(function (el) {
       revealObserver.observe(el);
     });
-
-    // Safety net: content must never be permanently invisible. If anything
-    // is still hidden a few seconds after load (print view, crawler/bot
-    // rendering without real scroll events, a missed observer callback,
-    // etc.), force it visible rather than risk blank sections.
+    // Safety net: content must never stay invisible (print, crawlers, missed callbacks)
     window.addEventListener("load", function () {
       setTimeout(revealAll, 2500);
     });
     window.addEventListener("beforeprint", revealAll);
-  } else {
-    // No IntersectionObserver support: just show everything.
-    revealAll();
   }
 
   /* ------------------------------------------------------------------
-     Contact form validation
-     No backend is wired up yet. On successful client-side validation
-     this shows a status message. Replace the "submitForm" function
-     with a fetch() call to your form backend (Formspree, EmailJS,
-     your own API, etc.) — see README.md.
+     Contact form
+     The form is hidden in the HTML. It only appears when a Formspree
+     endpoint is set in its data-endpoint attribute, so visitors never
+     see a form that does nothing. Until then the email link is shown.
   ------------------------------------------------------------------ */
   var form = document.getElementById("contact-form");
   var formStatus = document.getElementById("form-status");
+  var endpoint = form ? (form.getAttribute("data-endpoint") || "").trim() : "";
+  var EMAIL = "obengjoel09@gmail.com";
 
   var validators = {
     name: function (value) {
-      return value.trim().length >= 2 ? "" : "Please enter your name (2+ characters).";
+      return value.trim().length >= 2 ? "" : "Please tell me who you are (2 or more letters).";
     },
     email: function (value) {
-      var re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-      return re.test(value.trim()) ? "" : "Please enter a valid email address.";
-    },
-    subject: function (value) {
-      return value.trim().length >= 3 ? "" : "Please enter a subject (3+ characters).";
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())
+        ? ""
+        : "Please enter a valid email address, like name@example.org.";
     },
     message: function (value) {
-      return value.trim().length >= 10 ? "" : "Please enter a message (10+ characters).";
+      return value.trim().length >= 10 ? "" : "Please write a message of at least 10 characters.";
     },
   };
 
@@ -204,46 +255,68 @@
     return true;
   }
 
-  if (form) {
-    var fields = form.querySelectorAll("input[name], textarea[name]");
+  function setStatus(kind, html) {
+    if (!formStatus) return;
+    formStatus.className = "form-status" + (kind ? " is-" + kind : "");
+    formStatus.innerHTML = html;
+  }
+
+  if (form && /^https:\/\/formspree\.io\/f\/[A-Za-z0-9]+$/.test(endpoint) && window.fetch) {
+    form.hidden = false;
+    form.setAttribute("action", endpoint);
+    form.setAttribute("method", "POST");
+
+    var fields = form.querySelectorAll("input[name]:not([name='_gotcha']), textarea[name]");
+    var submitBtn = form.querySelector('button[type="submit"]');
 
     fields.forEach(function (field) {
       field.addEventListener("blur", function () {
-        validateField(field);
+        if (field.value) validateField(field);
       });
     });
 
     form.addEventListener("submit", function (e) {
       e.preventDefault();
 
-      var isValid = true;
+      var firstInvalid = null;
       fields.forEach(function (field) {
-        if (!validateField(field)) {
-          isValid = false;
-        }
+        if (!validateField(field) && !firstInvalid) firstInvalid = field;
       });
 
-      if (!isValid) {
-        if (formStatus) {
-          formStatus.textContent = "Please fix the errors above and try again.";
-          formStatus.className = "form-status is-error";
-        }
+      if (firstInvalid) {
+        setStatus("error", "Please fix the highlighted fields.");
+        firstInvalid.focus();
         return;
       }
 
-      // Placeholder "submit". Replace with a real request, e.g.:
-      //
-      // fetch("https://formspree.io/f/your-id", {
-      //   method: "POST",
-      //   headers: { "Accept": "application/json" },
-      //   body: new FormData(form)
-      // }).then(...).catch(...);
-      if (formStatus) {
-        formStatus.textContent =
-          "Thanks! This form isn't connected to a backend yet — see README.md to enable real submissions.";
-        formStatus.className = "form-status is-success";
-      }
-      form.reset();
+      // Sending state
+      submitBtn.disabled = true;
+      submitBtn.setAttribute("aria-busy", "true");
+      submitBtn.textContent = "Sending…";
+      setStatus("", "Sending your message…");
+
+      fetch(endpoint, {
+        method: "POST",
+        headers: { Accept: "application/json" },
+        body: new FormData(form),
+      })
+        .then(function (response) {
+          if (!response.ok) throw new Error("HTTP " + response.status);
+          setStatus("success", "Thanks, your message has been sent. I'll reply by email.");
+          form.reset();
+        })
+        .catch(function () {
+          setStatus(
+            "error",
+            'Your message didn\'t send. Please try again, or email me at <a href="mailto:' +
+              EMAIL + '">' + EMAIL + "</a>."
+          );
+        })
+        .then(function () {
+          submitBtn.disabled = false;
+          submitBtn.removeAttribute("aria-busy");
+          submitBtn.textContent = "Send message";
+        });
     });
   }
 })();

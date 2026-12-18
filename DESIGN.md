@@ -1,6 +1,6 @@
 # DESIGN.md: Obeng Joel portfolio
 
-Status: **Phase 1, waiting for Joel to choose a direction.**
+Status: **Joel chose Direction A on 18 December 2026.** Built in Phases 2–4.
 Written 18 December 2026.
 
 ---
