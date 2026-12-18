@@ -1,0 +1,11 @@
+# Private originals: never commit
+_incoming/
+_reference/
+
+# Secrets
+config.php
+.env
+
+# OS / editor
+.DS_Store
+Thumbs.db
