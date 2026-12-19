@@ -61,12 +61,16 @@ Phase 5.
 
 ## 3. Privacy problem in another repo (please act)
 
-- [ ] **`Portal-Website/Uploads/` is public and contains 8 images (about 8 MB).**
-      If any are real students' photos, they're readable by anyone now, and
-      deleting them in a new commit isn't enough, because old commits keep them.
-      The safest fix is to remove the files, rewrite the history (or delete and
-      re-create the repo), and add `Uploads/` to `.gitignore`. The portfolio
-      says "Source private for now" until you confirm.
+- [x] **Portal-Website photos removed (19 Dec 2026).** History rewritten and
+      force-pushed, so the photos are gone from `main` and GitHub Pages. Uploads are
+      now ignored, and the upload-folder bug (`Uploads/` vs `uploads/`) is fixed.
+      The portfolio now links the source code.
+- [ ] **Ask GitHub Support to purge the old commit `e071d9c`** of
+      `Obeng-Joel/Portal-Website`. It can still be opened by its exact link.
+      https://support.github.com/contact → removing sensitive data / cached views.
+- [ ] **Delete two temporary folders on this PC** that still hold the photos:
+      `C:\Users\Biwin\AppData\Local\Temp\claude\s\399281103166\scratchpad\portal-fix`
+      and `...\scratchpad\repos\Portal-Website`.
 - For information only: the other repos only contain Paystack `pk_test_`
   (public, test-mode) keys and local XAMPP defaults. No real secrets.
 
