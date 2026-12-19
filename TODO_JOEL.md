@@ -9,19 +9,21 @@ Phase 5.
 - Design direction: **A, "From paper to screen"** (your choice).
 - Email: **obengjoel09@gmail.com** is used everywhere (your choice).
 - GitHub Pages is already on for the ballot and the store, so the live demos work.
+- **CV:** a public version made from your updated CV (no phone number, no
+  referees) is at `assets/cv/obeng-joel-cv.pdf`. Download CV buttons are in the
+  header and the hero. Your original stays in `_incoming/cv/` and is never committed.
+- **LinkedIn:** now `linkedin.com/in/obeng-joel` (your choice, from the CV).
+- **Extra facts from your CV** (your choice): more SRC and GNAAS achievements,
+  "I developed the chapter's website with WordPress", and the teaching detail.
 
 ## 1. Files to put in `_incoming/`
 
 `_incoming/` and `_reference/` are in `.gitignore`, so nothing in them is committed.
 
-- [ ] **CV** in `_incoming/cv/`. If it has your phone number or any referee's
-      details, please send a public version with "References available on
-      request". **Right now there is no Download CV button anywhere**, because a
-      button that gives a 404 is worse than none. As soon as the CV arrives, I'll
-      add the button to the header and the hero.
 - [ ] **Certificates** in `_incoming/certificates/`. All 8 are listed on the site
       already, but without "View" buttons until I have the files.
-- [ ] **Portrait** in `_incoming/photo/`. The About section shows a designed
+- [ ] **Portrait** in `_incoming/photo/`. TikTok blocked my automated request,
+      so please save a photo there yourself. The About section shows a designed
       "record card" with your initials until then.
 - [ ] **Screenshots, with invented data only**, in `_incoming/projects/`:
   - [ ] Nyagyam scan centre system screens (the case study only shows the
@@ -52,12 +54,10 @@ Phase 5.
       remaining numbers so nothing repeats, and keeping it front-end only so it
       runs on one laptop. Please confirm that's how you'd describe it, or tell me
       the real hard part.
-- [ ] **GNAAS website: what was your role?** It currently just says "The
-      chapter's WordPress website." Tell me what you did (built it, theme,
-      content) and I'll say so. I didn't use a screenshot of it, because its
-      hero photo shows real, recognisable students.
 - [ ] **LinkedIn link.** LinkedIn blocks automated checks, so please click it
-      once on the site to confirm it opens your profile.
+      once on the site to confirm `linkedin.com/in/obeng-joel` opens your profile.
+- Note: the GNAAS site has no screenshot on the portfolio, because its hero
+  photo shows real, recognisable students.
 
 ## 3. Privacy problem in another repo (please act)
 
@@ -90,7 +90,16 @@ Phase 5.
   but the code now makes random ones (MTCE-XXXXXXXX).
 - The E-Millennial Store's browser tab title is "JOEL WORK".
 
-## 7. CV vs certificates
+## 7. CV vs certificates (checked 18 Dec 2026)
 
-Not checked yet (no CV). Known already: the CV says June 2025 for Power BI, the
-certificate says 10 August 2025. The site uses **10 August 2025**.
+Where your CV and certificates disagree, the site and the public CV follow the
+certificate, as your brief says:
+
+- Power BI: CV says "Microsoft Power BI, June 2025"; certificate says
+  "Data Analytics with Power BI, 10 August 2025". **Certificate used.**
+- PHP: CV says "Full Stack PHP Development, Startocode.com"; certificate says
+  "Fullstack PHP Developer (One Million Coders Program), Startocode". **Certificate used.**
+- LinkedIn: brief said `obeng-joel-3a3b002bb`, CV says `obeng-joel`. **You chose `obeng-joel`.**
+- Your CV doesn't list the Excelerate internship as work experience, or the Deputy
+  Course Representative role. The site keeps both from your brief. You might add
+  them to the CV.
